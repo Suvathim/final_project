@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% extends "home.html" %}
+    
+{% block content %}
+    <h1>category page..</h1>
+    {% if articles %}
+    {%for i in articles%}
+        
+        <div class="col-md-8 blog-main">
+
+        <div class="blog-post">
+          <h2 class="blog-post-title" style="font-size:26px;"><a href="{%url "single article" i.slug%}">{{i.title}}</a></h2>
+          <p class="blog-post-meta">{{i.updated_at}} <a href="#">{{i.author}}</a></p>
+
+          <p>{{i.short_description|truncatewords:20}}</p>
+         
+          {% comment %} <p>Cum sociis natoque penatibus et magnis <a href="#">dis parturient montes</a>, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus sit amet fermentum.</p> {% endcomment %}
+         
+          
+        </div>
+        <!-- /.blog-post -->
+
+      </div>
+     
+    {% endfor %}
+    {% else %} 
+     <h3>No content present</h3>
+    {% endif %}
+{% endblock content %}
+</body>
+</html>
+
+
